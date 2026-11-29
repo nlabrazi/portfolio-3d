@@ -1,14 +1,12 @@
-<a name="readme-top"></a>
+<a id="readme-top"></a>
 
 <!-- PROJECT SHIELDS -->
 [![Contributors][contributors-shield]][contributors-url]
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
+[![Proprietary License][license-shield]][license-url]
 [![LinkedIn][linkedin-shield]][linkedin-url]
-
-
 
 <!-- TABLE OF CONTENTS -->
 <details>
@@ -17,77 +15,95 @@
     <li>
       <a href="#about-the-project">About The Project</a>
       <ul>
-        <li><a href="#️-description">Description</a></li>
-        <li><a href="#-planned-features">Planned Features</a></li>
-        <li><a href="#️-built-with">Built With</a></li>
+        <li><a href="#description">Description</a></li>
+        <li><a href="#core-features">Core Features</a></li>
+        <li><a href="#built-with">Built With</a></li>
       </ul>
     </li>
     <li>
-      <a href="#-getting-started">Getting Started</a>
+      <a href="#getting-started">Getting Started</a>
       <ul>
-        <li><a href="#-installation">Installation</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#configuration">Configuration &amp; Contact Form</a></li>
+        <li><a href="#languages">Multilingual Support (i18n)</a></li>
+        <li><a href="#docker-deployment">Docker &amp; CI/CD Deployment</a></li>
+        <li><a href="#tests">Tests &amp; Quality Assurance</a></li>
       </ul>
     </li>
-    <li><a href="#-contributing">Contributing</a>
+    <li>
+      <a href="#contributing">Contributing</a>
       <ul>
-        <li><a href="#-license">License</a></li>
-        <li><a href="#-contact">Contact</a></li>
+        <li><a href="#license">License</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </li>
   </ol>
 </details>
 
-
-
 <!-- ABOUT THE PROJECT -->
-# 🧠 About The Project
+<a id="about-the-project"></a>
+# 🧠 About The Project — Portfolio 3D
 
 <p align="center">
-  <a href="https://nabster.dev">
-    <img src="app/assets/images/screenshot.png" alt="Screenshot" width="100%" height="400" />
+  <a href="https://www.nabster.dev/">
+    <img src="app/assets/images/screenshot.png" alt="Portfolio 3D Screenshot" width="100%" />
   </a>
 </p>
 
-
-
-<!-- DESCRIPTION -->
+<a id="description"></a>
 ### ℹ️ Description
 
-**Portfolio-3d** is a Nuxt portfolio showcasing projects, skills, and experience. It serves as a digital resume and a platform to connect with collaborators or employers:
+**Portfolio 3D** is Nabil Labrazi's interactive developer portfolio showcasing projects, skills, experience, education, and hobbies at [nabster.dev](https://www.nabster.dev/). Built with **Nuxt 4**, **Vue 3**, **Three.js**, **TypeScript**, and **Tailwind CSS**, it renders statically across three languages with a custom dual-layer WebGL starfield hero.
 
-- 🌐 Live Site: <a href="https://nabster.dev">nabster.dev</a>
-- 📁 Project Showcase: Displays a selection of projects with descriptions and links.
-- ✉️ Contact Section: Sends messages through Web3Forms, with direct email links as a fallback.
-
----
-
-## 🚀 Planned Features
-
-- 🖼️ Gallery Section: Add a visual gallery to showcase design work or screenshots.
-- 📝 Blog Integration: Incorporate a blog to share insights, tutorials, or updates.
-- 🌙 Dark Mode: Implement a dark mode toggle for better user experience.
-- 📱 Responsive Design Enhancements: Further optimize for various devices and screen sizes.
+- 🌌 **Interactive 3D Three.js Starfield**: Single-canvas WebGL dual star layer (`app/components/hero/Starfield.vue`) tuned for `30–244 Hz` displays with responsive resizing, tab pause recovery, and clean resource disposal.
+- 🌍 **Trilingual Static Site (`@nuxtjs/i18n`)**: French (`/`), English (`/en/`), and Arabic (`/ar/` with full RTL layout), prerendered statically with localized metadata.
+- 📁 **Filterable Project Showcase & Accessible Lightbox**: Filterable and paginated project cards with keyboard-accessible image lightbox dialogs (Enter/Space open, Escape close, focus trap & restoration).
+- 🧭 **Accessible Anchor Navigation**: Native fragment links (`#projects`, etc.) with sticky-header offset and `prefers-reduced-motion` compliance across all locales.
+- ✉️ **Web3Forms + hCaptcha Contact Form**: Lazy-loaded spam protection with direct email fallbacks and runtime configuration injection for Docker/Nginx deployments.
+- 📈 **Analytics & Health Layer (`@nlabrazi/nuxt-layer`)**: Integrated self-hosted **Umami** analytics (`nabster.dev`) and `/api/health` (`service: 'portfolio-3d'`).
 
 ---
 
+<a id="core-features"></a>
+## ⚡ Core Features
 
+- **Structured Sections (`app/components/sections/`)**: `Hero`, `About`, `Skills`, `Experience`, `Education`, `Projects`, `Misc`, and `Contact`.
+- **Static Prerendering (`npm run generate`)**: Generates static HTML/CSS/JS bundles for `/`, `/en/`, and `/ar/` ready for Nginx serving.
+- **Runtime Container Configuration**: The production `nginx:alpine` image runs [`docker/40-runtime-config.sh`](docker/40-runtime-config.sh) at container startup to materialize `NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY` into `/runtime-config.js`, decoupling image builds from environment configuration.
+- **Shared Tooling Standards**: Configured with `@nlabrazi/config-biome`, `@nlabrazi/config-vitest`, `@nlabrazi/config-playwright`, `@nlabrazi/tsconfig`, and `@nlabrazi/nuxt-layer`.
 
+---
+
+<a id="built-with"></a>
 ### 🏗️ Built With
 
-* [![Nuxt][Nuxt.js]][Nuxt-url]
-* [![Typescript][Typescript.js]][Typescript-url]
+* [![Nuxt 4][Nuxt.js]][Nuxt-url]
+* [![Vue 3][Vue.js]][Vue-url]
+* [![Three.js][Three.js]][Three-url]
+* [![TypeScript][TypeScript.js]][TypeScript-url]
 * [![TailwindCSS][TailwindCSS.js]][TailwindCSS-url]
+* [![Docker][Docker.io]][Docker-url]
+* [![Biome][Biome.js]][Biome-url]
+* [![Vitest][Vitest.js]][Vitest-url]
+* [![Playwright][Playwright.js]][Playwright-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-
+---
 
 <!-- GETTING STARTED -->
+<a id="getting-started"></a>
 # ✅ Getting Started
 
-Use Node.js 24 LTS and npm. With nvm, run `nvm install` then `nvm use`
-to select the version declared in `.nvmrc`.
+<a id="prerequisites"></a>
+### 📋 Prerequisites
 
+- **Node.js 24 LTS** (see [`.nvmrc`](.nvmrc) — run `nvm install && nvm use`) and `npm`
+- **Docker** & **Docker Compose** (optional, for containerized dev and Nginx preview/tests)
+- GitHub Packages authentication in `~/.npmrc` for `@nlabrazi/*` shared packages (`@nlabrazi:registry=https://npm.pkg.github.com/`)
+
+<a id="installation"></a>
 ### 💻 Installation
 
 ```bash
@@ -95,24 +111,53 @@ to select the version declared in `.nvmrc`.
 git clone https://github.com/nlabrazi/portfolio-3d.git
 cd portfolio-3d
 
+# Copy environment template
+cp .env.example .env
+
 # Install dependencies
 npm ci
 
-# Start the development server
+# Start the development server (http://localhost:3000)
 npm run dev
 ```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<a id="configuration"></a>
+### 🧩 Configuration & Contact Form (Web3Forms)
 
+Configure [`.env.example`](.env.example) variables in `.env`:
 
+1. Create or select your form in [Web3Forms](https://app.web3forms.com/) and verify the destination email address.
+2. Set `NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in `.env`. This is a public browser form identifier (not a private account API token).
+3. Enable **hCaptcha** in the Web3Forms form spam settings. The app uses Web3Forms' documented free hCaptcha site key; no separate hCaptcha account is required.
+4. In local Docker dev, recreate the container after changing `.env`:
+   ```bash
+   docker compose up -d --force-recreate app
+   ```
+   In the production `nginx:alpine` Docker image, pass `NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY` as a container environment variable — `docker/40-runtime-config.sh` writes `/runtime-config.js` on startup.
 
-### Docker
+When the key is unset, the contact form remains gracefully unavailable while direct email links stay accessible. hCaptcha loads lazily on interaction; errors, expired CAPTCHAs, rate limits, and timeouts preserve the user's message without automatic retries.
 
-Local development uses `docker compose up --build` (development server and
-source mounts). After switching Node major versions, recreate only the dependency
-volume if it still contains dependencies installed with the previous Node version.
+Official references: [Vue integration](https://docs.web3forms.com/how-to-guides/js-frameworks/vue-js) · [API reference](https://docs.web3forms.com/getting-started/api-reference) · [hCaptcha setup](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha) · [Public access keys](https://docs.web3forms.com/getting-started/faq)
 
-When dependencies change, refresh the existing dependency volume once:
+<a id="languages"></a>
+### 🌍 Multilingual Support (i18n)
+
+The header switches between French (`/`), English (`/en/`), and Arabic (`/ar/`, RTL layout). The selected language is persisted in the URL with no automatic browser-language redirect.
+
+- Translation catalogs live in `i18n/locales/{fr,en,ar}.json`. Update all three catalogs when adding or modifying copy (product and technology names stay unchanged).
+- `npm run generate` prerenders all three routes with localized SEO metadata.
+- Unit tests (`tests/unit/locales.test.ts`) verify catalog completeness; Playwright tests (`tests/e2e/languages.spec.ts`) validate switching, reloads, RTL direction, metadata, and mobile overflow.
+
+<a id="docker-deployment"></a>
+### 🐳 Docker & CI/CD Deployment
+
+#### Local Docker Development
+
+```bash
+docker compose up --build
+```
+
+When dependencies change, refresh the dependency volume:
 
 ```bash
 docker compose stop app
@@ -120,169 +165,79 @@ docker compose run --rm --no-deps app npm ci
 docker compose up -d app
 ```
 
-Production on the VPS is static: `/srv/apps/portfolio/deploy.sh` updates the
-`repo` checkout from `master`, runs `npm ci` and `npm run generate` on the host,
-and copies `.output/public` to `/srv/apps/portfolio/public`. The existing Compose
-file outside the repo serves that directory with `nginx:alpine` on the external
-`web` network. Keep using that VPS Compose file; the repo Compose is for local development.
+#### Production Image & Jenkins Pipeline
 
-Node 24 must also be installed and selected on the VPS **before** running `npm ci`.
-Changing the Docker base image or adding `.nvmrc` does not change the host's Node
-version. If the VPS uses nvm, load it in the deployment shell and run `nvm install`
-and `nvm use` from the repo directory. Check `node --version` in the deployment
-script's execution environment, including when started non-interactively.
+- **Multi-Stage [`Dockerfile`](Dockerfile)** (`node:24-bookworm-slim` -> `nginx:alpine`):
+  - `base`: installs dependencies using a BuildKit `npmrc` secret for `@nlabrazi/*` packages.
+  - `build`: runs `npm run generate` to produce `.output/public`.
+  - `prod`: serves `.output/public` via `nginx:alpine` with [`docker/40-runtime-config.sh`](docker/40-runtime-config.sh) injecting runtime Web3Forms configuration.
+- **Jenkins ([`Jenkinsfile`](Jenkinsfile))**: Uses `nabster-ci`'s `standardNodePipeline` (`image: 'node:24'`, `dockerImage: 'portfolio-3d'`, `dockerTarget: 'prod'`) to run linting, typechecking, unit tests, static build, and publish the production image to **GHCR**.
+- **Renovate ([`renovate.json`](renovate.json))**: Automated dependency updates targeting `staging`.
 
-The Dockerfile's `build` target also runs `npm run generate`; its optional `prod`
-target serves the generated files with Nginx for local validation. It does not
-replace the VPS deployment workflow. The Docker build context excludes local
-dependencies, build outputs, Git and `.env` files. The current app uses no build-time
-secrets; revisit that exclusion explicitly if configuration is introduced later.
-
-To check a clean Node 24 install, static generation, excluded files and HTTP delivery
-through Nginx:
+<a id="tests"></a>
+### 🧪 Tests & Quality Assurance
 
 ```bash
+# Biome lint & format check / auto-fix (@nlabrazi/config-biome)
+npm run check
+npm run check:write
+
+# TypeScript & Vue typechecking
+npm run typecheck
+
+# Unit tests & coverage (Vitest: starfield physics & i18n catalog completeness)
+npm test
+npm run test:coverage
+
+# Static production build
+npm run generate
+
+# Docker + Nginx static delivery & runtime config integration tests
 npm run test:docker
-```
 
-These integration tests require a running Docker daemon. They create temporary image
-tags and a container on a random localhost port, then clean them up. Build cache is retained.
-
-Deployment follow-up: the current `rm -rf public` then `mv public_new public`
-sequence is not atomic and has no rollback. The global Docker prune commands also
-affect resources outside this app. Review these separately before changing the VPS script.
-
-### Browser tests
-
-Run `npm run test:unit` for starfield density, animation timing from 30 to 244 Hz,
-pause recovery and resource cleanup. The browser suite also checks that both star
-layers render in a single canvas on desktop and mobile, including after resizing.
-Starfield screenshots are saved in `test-results/` for visual review.
-
-The E2E build embeds a dummy Web3Forms key. Contact tests simulate Web3Forms and
-hCaptcha, so no real messages are sent and no quota is consumed. Run your normal
-`npm run generate` before deployment; do not deploy the E2E build output.
-
-Install Chromium once, then run the tests against a fresh production build:
-
-```bash
+# Playwright E2E suite (builds E2E bundle with mocked Web3Forms/hCaptcha)
 npx playwright install chromium
 npm run test:e2e
 ```
 
-The lightbox tests cover Projects and Hobbies on desktop and emulated mobile:
-viewport coverage after scrolling, the selected image, closing and reopening,
-and JavaScript or Teleport errors. Playwright starts and stops its own server
-on port 3100. Failed tests retain traces in `test-results/`. Existing page-wide
-image/icon hydration warnings are attached to the results for separate follow-up.
+Playwright E2E tests under `tests/e2e/` verify:
+- **`starfield.spec.ts`**: Single-canvas dual-layer rendering across desktop, mobile, and viewport resizes.
+- **`lightbox.spec.ts`**: Projects & Hobbies lightbox modals across desktop and mobile without Teleport/runtime errors.
+- **`accessibility.spec.ts`**: Keyboard interactions, focus trap & restoration, contact labels/required fields, and filter/pagination states.
+- **`navigation.spec.ts`**: Sticky-header offset, native anchor scrolling, history, reloads, and reduced-motion behavior across all three locales.
+- **`languages.spec.ts`**: Locale switching, RTL layout, localized metadata, and overflow checks.
+- **`contact.spec.ts`**: Simulated Web3Forms + hCaptcha submissions (no real emails sent; do not deploy the E2E build output — always use `npm run generate`).
 
-Accessibility tests cover opening images with Enter/Space, closing with Escape,
-keeping focus inside the dialog and restoring it on close, contact labels and
-required fields, and the selected state of project filters and pagination.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-Anchor navigation tests cover the header, hero, footer and back-to-top link in all
-three languages, including keyboard focus, browser history, direct URLs and reloads.
-Links use native fragments (`#projects`, for example). The scroll offset follows
-the sticky header height, and reduced-motion preferences disable smooth scrolling.
-
-### Contact form setup (Web3Forms)
-
-1. In [Web3Forms](https://app.web3forms.com/), create/select your form and verify
-   the destination email address.
-2. Set `NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in the local `.env` file (see
-   `.env.example`). This is a public form identifier intended for browser use,
-   not a secret account API token. Keeping it in `.env` separates configuration
-   from source code; it will still be visible in the generated site.
-3. In the form's spam protection settings, enable **hCaptcha** so Web3Forms checks
-   the CAPTCHA token on the server. The app uses Web3Forms' documented shared free
-   site key; no separate hCaptcha account is needed.
-4. Recreate the local development container with
-   `docker compose up -d --force-recreate app` after changing `.env`.
-   On the VPS, set the same variable in `/srv/apps/portfolio/repo/.env` once,
-   then use the existing commit/MR/deployment process. `npm run generate` loads
-   that file and embeds the public key in the static files. No Compose or
-   `deploy.sh` changes are required. Regenerate after changing the key.
-5. Manually send one test message from the site, solve the CAPTCHA, check the
-   destination inbox/spam folder, and verify that Reply targets the visitor's address.
-
-The form stays unavailable until its key is configured, with direct email links
-remaining accessible. Nuxt needs `NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY` **at
-build/generate time**. Changing a container's environment after static generation
-does not update the generated site. The optional Docker production preview excludes
-`.env` from its build context and therefore has no configured form by default;
-the VPS generates on the host and loads its own `.env` as described above.
-
-The CAPTCHA loads only on interaction with the form. Errors, expired CAPTCHA,
-rate limits and timeouts preserve the entered message. Only an HTTP success with
-`success: true` clears the fields. No automatic retries are made, since a timed-out
-request may already have been accepted. A success confirms API acceptance, not inbox delivery.
-
-Official references: [Vue integration](https://docs.web3forms.com/how-to-guides/js-frameworks/vue-js),
-[API fields and responses](https://docs.web3forms.com/getting-started/api-reference),
-[hCaptcha setup](https://docs.web3forms.com/getting-started/customizations/spam-protection/hcaptcha),
-[public access keys](https://docs.web3forms.com/getting-started/faq).
-
-### Languages
-
-The header switches between French (`/`), English (`/en/`) and Arabic (`/ar/`).
-Arabic uses a right-to-left layout. The selected language is retained in the URL;
-there is no automatic browser-language redirect. Translation messages live in
-`i18n/locales/{fr,en,ar}.json`; content data references those message keys.
-Update all three catalogs when changing text. Product and technology names stay unchanged.
-
-`npm run generate` renders all three routes, including localized metadata, for the
-existing static Nginx deployment. No VPS or deployment script changes are needed.
-Unit tests check catalog completeness; browser tests cover language switching,
-reloads, metadata, translated interactions and mobile overflow. Docker tests check
-that Nginx serves each translated page. To run the language browser tests against
-an already running static server:
-
-```bash
-PLAYWRIGHT_BASE_URL=http://127.0.0.1:3100 npx playwright test tests/e2e/languages.spec.ts
-```
+---
 
 <!-- CONTRIBUTING -->
+<a id="contributing"></a>
 # 🙌 Contributing
 
-We welcome all contributions! 🛠️ Whether it's fixing a typo, improving documentation, or suggesting a new feature — **every little bit helps**.
-
-To contribute:
-1. 🍴 Fork the repo
-2. 🔧 Create a feature branch (`git checkout -b feat/my-feature`)
-3. 💬 Commit your changes (`git commit -m "feat: add my feature"`)
-4. 🚀 Push to your fork (`git push origin feat/my-feature`)
-5. 📨 Open a pull request
-
-Thanks a lot for your support! 💙
+This is a proprietary repository. External contributions and Pull Requests are not accepted.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
 
 <!-- LICENSE -->
+<a id="license"></a>
 ### 📄 License
 
-This project is licensed under the **MIT License** 📜.
-You're free to use, modify, and distribute it — just remember to give credit 🤝.
+This project is proprietary software (**All Rights Reserved**). See [`LICENSE`](LICENSE) for full terms.
 
-See the full license in [`LICENSE.txt`](https://en.wikipedia.org/wiki/MIT_License) for details.
+> **Third-Party Assets & Components:** Third-party brand logos and media assets under `app/assets/images/` (as well as Font Awesome and Devicon icon sets) remain the property of their respective owners and are used solely for identification and portfolio illustration.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
 
 <!-- CONTACT -->
+<a id="contact"></a>
 ### 📬 Contact
 
-- 👤 [Linkedin][linkedin-url]
-- 🐦 [@Nabil](https://x.com/Nabil71405502)
-- 📧 na.labrazi@gmail.com
-- 🔗 [Portfolio-3d](https://nabster.dev)
-- 📁 [Project Repository](https://github.com/nlabrazi/portfolio-3d)
+- 💼 [LinkedIn][linkedin-url]
+- 🌐 [Live Portfolio](https://www.nabster.dev/)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
 
 <!-- MARKDOWN LINKS & IMAGES -->
 [contributors-shield]: https://img.shields.io/github/contributors/nlabrazi/portfolio-3d.svg?style=for-the-badge
@@ -293,54 +248,25 @@ See the full license in [`LICENSE.txt`](https://en.wikipedia.org/wiki/MIT_Licens
 [stars-url]: https://github.com/nlabrazi/portfolio-3d/stargazers
 [issues-shield]: https://img.shields.io/github/issues/nlabrazi/portfolio-3d.svg?style=for-the-badge
 [issues-url]: https://github.com/nlabrazi/portfolio-3d/issues
-[license-shield]: https://img.shields.io/github/license/nlabrazi/portfolio-3d.svg?style=for-the-badge
-[license-url]: https://github.com/nlabrazi/portfolio-3d/blob/master/LICENSE.txt
+[license-shield]: https://img.shields.io/badge/license-Proprietary-red?style=for-the-badge
+[license-url]: LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/nabil-labrazi
-[product-screenshot]: app/assets/images/screenshot.png
-[Next.js]: https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
-[Next-url]: https://nextjs.org/
-[Rails.js]: https://img.shields.io/badge/rails-%23CC0000.svg?style=for-the-badge&logo=ruby-on-rails&logoColor=white
-[Rails-url]: https://rubyonrails.org/
-[React.js]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
-[React-url]: https://reactjs.org/
-[Ruby.js]: https://img.shields.io/badge/ruby-%23CC342D.svg?style=for-the-badge&logo=ruby&logoColor=white
-[Ruby-url]: https://www.ruby-lang.org/en/
-[Vue.js]: https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D
-[Vue-url]: https://vuejs.org/
-[Angular.io]: https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white
-[Angular-url]: https://angular.io/
-[Svelte.dev]: https://img.shields.io/badge/Svelte-4A4A55?style=for-the-badge&logo=svelte&logoColor=FF3E00
-[Svelte-url]: https://svelte.dev/
-[Laravel.com]: https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white
-[Laravel-url]: https://laravel.com
-[Bootstrap.com]: https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white
-[Bootstrap-url]: https://getbootstrap.com
-[JQuery.com]: https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white
-[JQuery-url]: https://jquery.com
-[Javascript.js]: https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E
-[Javascript-url]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
-[NodeJs.js]: https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white
-[NodeJs-url]: https://nodejs.org/en/
-[TypeScript.js]: https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white
-[TypeScript-url]: https://www.typescriptlang.org/
-[RxJS.js]: https://img.shields.io/badge/rxjs-%23B7178C.svg?style=for-the-badge&logo=reactivex&logoColor=white
-[RxJS-url]: https://rxjs.dev/
-[NestJs.io]: https://img.shields.io/badge/nestjs-E0234E?style=for-the-badge&logo=nestjs&logoColor=white
-[NestJs-url]: https://nestjs.com/
-[Prisma.io]: https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white
-[Prisma-url]: https://www.prisma.io/
-[Python.io]: https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54
-[Python-url]: https://www.python.org/
-[Railway.io]: https://img.shields.io/badge/Railway-000000?style=for-the-badge&logo=railway&logoColor=white
-[Railway-url]: https://railway.app/
-[Docker.io]: https://img.shields.io/badge/docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
-[Docker-url]: https://www.docker.com/
-[PostgreSQL.js]: https://img.shields.io/badge/postgresql-316192?style=for-the-badge&logo=postgresql&logoColor=white
-[PostgreSQL-url]: https://www.postgresql.org/
-[TailwindCSS.js]: https://img.shields.io/badge/tailwindcss-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white
-[TailwindCSS-url]: https://tailwindcss.com/
-[Stimulus.js]: https://img.shields.io/badge/stimulus-0a0a0a?style=for-the-badge&logo=stimulus&logoColor=white
-[Stimulus-url]: https://stimulus.hotwired.dev/
-[Nuxt.js]: https://img.shields.io/badge/Nuxt.js-00DC82?style=for-the-badge&logo=nuxtdotjs&logoColor=fff
+[linkedin-url]: https://www.linkedin.com/in/nabil-labrazi/
+[Nuxt.js]: https://img.shields.io/badge/Nuxt%204-00DC82?style=for-the-badge&logo=nuxtdotjs&logoColor=white
 [Nuxt-url]: https://nuxt.com/
+[Vue.js]: https://img.shields.io/badge/Vue%203-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white
+[Vue-url]: https://vuejs.org/
+[Three.js]: https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white
+[Three-url]: https://threejs.org/
+[TypeScript.js]: https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white
+[TypeScript-url]: https://www.typescriptlang.org/
+[TailwindCSS.js]: https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white
+[TailwindCSS-url]: https://tailwindcss.com/
+[Docker.io]: https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
+[Docker-url]: https://www.docker.com/
+[Biome.js]: https://img.shields.io/badge/Biome-60A5FA?style=for-the-badge&logo=biome&logoColor=white
+[Biome-url]: https://biomejs.dev/
+[Vitest.js]: https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white
+[Vitest-url]: https://vitest.dev/
+[Playwright.js]: https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white
+[Playwright-url]: https://playwright.dev/
