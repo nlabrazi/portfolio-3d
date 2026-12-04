@@ -19,7 +19,7 @@ function render() {
   emit('verified', '')
   widget = api.render(container.value, {
     // Official shared site key for Web3Forms Free (not our form Access Key).
-    sitekey: '50b2fe65-b00b-4b9e-ad62-3ba471098be2',
+    sitekey: '50b2fe65-b00b-4b9e-ad62-3ba471098be2', // gitleaks:allow
     theme: 'dark',
     size: 'compact',
     hl: locale.value,
