@@ -1,4 +1,4 @@
-@Library('nabster-ci@staging') _
+@Library('nabster-ci') _
 
 standardNodePipeline(
     image: 'node:26',
