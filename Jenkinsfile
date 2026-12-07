@@ -1,7 +1,7 @@
 @Library('nabster-ci') _
 
 standardNodePipeline(
-    image: 'node:26',
     dockerImage: 'portfolio-3d',
-    dockerTarget: 'prod'
+    dockerTarget: 'prod',
+    securityScan: true
 )
